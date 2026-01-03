@@ -3,46 +3,15 @@
  * @fileOverview Conducts an AI-powered mock interview.
  *
  * - conductInterview - A function that drives the interview process.
- * - ConductInterviewInput - The input type for the conductInterview function.
- * - ConductInterviewOutput - The return type for the conductInterview function.
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-
-const QuestionAnswerPairSchema = z.object({
-  question: z.string().describe('The interview question that was asked.'),
-  answer: z.string().describe("The user's answer to the question."),
-});
-export type QuestionAnswerPair = z.infer<typeof QuestionAnswerPairSchema>;
-
-export const ConductInterviewInputSchema = z.object({
-  resumeText: z
-    .string()
-    .describe('The text content of the user/interviewee resume.'),
-  jobDescription: z
-    .string()
-    .describe('The job description for the role the user is interviewing for.'),
-  questionAnswerPairs: z
-    .array(QuestionAnswerPairSchema)
-    .describe('A list of questions that have been asked so far, and the answers given.'),
-});
-export type ConductInterviewInput = z.infer<typeof ConductInterviewInputSchema>;
-
-export const InterviewFeedbackSchema = z.object({
-  critique: z.string().describe('Constructive criticism of the answer. Focus on what could be better.'),
-  suggestedImprovement: z.string().describe('A concrete example of a better way to answer the question.'),
-});
-export type InterviewFeedback = z.infer<typeof InterviewFeedbackSchema>;
-
-export const ConductInterviewOutputSchema = z.object({
-  feedback: InterviewFeedbackSchema.nullable().describe(
-    "Feedback on the user's most recent answer. This will be null for the first question."
-  ),
-  nextQuestion: z.string().describe('The next question to ask the user. If the interview is over, this will be an empty string.'),
-});
-export type ConductInterviewOutput = z.infer<typeof ConductInterviewOutputSchema>;
-
+import {
+  ConductInterviewInput,
+  ConductInterviewInputSchema,
+  ConductInterviewOutput,
+  ConductInterviewOutputSchema,
+} from '@/ai/schemas/mock-interview-schemas';
 
 export async function conductInterview(input: ConductInterviewInput): Promise<ConductInterviewOutput> {
   return conductInterviewFlow(input);

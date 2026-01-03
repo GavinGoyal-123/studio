@@ -6,9 +6,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   conductInterview,
-  type ConductInterviewInput,
-  type InterviewFeedback,
 } from '@/ai/flows/mock-interview';
+import type { ConductInterviewInput, InterviewFeedback } from '@/ai/schemas/mock-interview-schemas';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -102,7 +101,9 @@ export default function MockInterviewClient() {
       });
 
       const updatedQuestions = [...questions];
-      updatedQuestions[currentQuestionIndex].feedback = result.feedback;
+      if (result.feedback) {
+        updatedQuestions[currentQuestionIndex].feedback = result.feedback;
+      }
       
       if (result.nextQuestion) {
         setQuestions([...updatedQuestions, { question: result.nextQuestion, feedback: null }]);
@@ -131,7 +132,6 @@ export default function MockInterviewClient() {
   };
 
   const currentQuestionText = currentQuestionIndex !== null ? questions[currentQuestionIndex]?.question : null;
-  const currentFeedback = currentQuestionIndex !== null ? questions[currentQuestionIndex - 1]?.feedback : null;
   const allFeedback = questions.map(q => q.feedback).filter(f => f !== null) as InterviewFeedback[];
 
   return (
@@ -243,7 +243,7 @@ export default function MockInterviewClient() {
                     <p><b>Suggested Improvement:</b> {fb.suggestedImprovement}</p>
                 </div>
               ))}
-              {currentQuestionIndex === null && (
+              {currentQuestionIndex === null && allFeedback.length > 0 && (
                  <div className="p-4 rounded-lg border border-primary/20 bg-primary/5">
                     <h3 className='font-headline'>Interview Complete!</h3>
                     <p>Great job completing the mock interview. Review the feedback above to see how you can improve.</p>

@@ -4,7 +4,7 @@
  *
  * - getResumeFeedback - A function that handles the resume feedback process.
  * - ResumeFeedbackInput - The input type for the getResumeFeedback function.
- * - ResumeFeedbackOutput - The return type for the getResumeFeedback function.
+ * - ResumeFeedbackOutput - The return type for the getResumefeedback function.
  */
 
 import {ai} from '@/ai/genkit';
