@@ -1,0 +1,152 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model for
+ * personal data, while treating shared resources like job opportunities,
+ * internships, alumni, and skills as publicly readable content for authenticated
+ * users. Write access to this shared data is disabled for clients, making them
+ * effectively read-only collections managed by a backend process.
+ *
+ * Data Structure: Private user data is stored in a singleton document at
+ * `/users/{userId}/profile`. This establishes a clear, hierarchical ownership
+ * model. Publicly consumable data (jobs, internships, etc.) is stored in
+ * separate, top-level collections for efficient and secure querying.
+ *
+ * Key Security Decisions:
+ * - User profiles are strictly private. Only the authenticated owner can read
+ *   or write their own profile document.
+ * - Listing of other users' data is disallowed.
+ * - Top-level collections like `/jobOpportunities` and `/skills` are readable
+ *   by any signed-in user but are not writable from the client. This is a
+ *   secure pattern that assumes this data is curated and managed via a trusted
+ *   server environment (e.g., using the Admin SDK).
+ *
+ * Denormalization for Authorization: This security model does not require
+ * denormalization for authorization. Access decisions are made using simple,
+ * performant path-based ownership checks (`request.auth.uid == userId`) and
+ * do not require any extra document reads (`get()` calls).
+ *
+ * Structural Segregation: The ruleset leverages structural segregation by
+ * separating private user data (`/users/{userId}/profile`) from public, shared
+ * data (`/jobOpportunities`, `/internships`, etc.). This separation is critical
+ * for creating simple, secure, and high-performance rules, especially for
+ * list operations.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for reusable logic
+    // ------------------------------------
+
+    /**
+     * Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently authenticated user's UID matches the provided userId.
+     * This is the foundation of the user ownership model.
+     * @param userId The UID to check against the authenticated user.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing document. Used for safe updates and deletes.
+     * Prevents operations on documents that do not exist.
+     * @param userId The UID to check against the authenticated user.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    // User-specific Data Rules
+    // -------------------------
+
+    /**
+     * @description Secures a user's private profile document. Only the owner can
+     *   read or write their own profile.
+     * @path /users/{userId}/profile
+     * @allow A user (auth.uid: 'user123') can (create) their own profile at `/users/user123/profile`.
+     * @deny An attacker (auth.uid: 'hacker456') cannot (update) another user's profile at `/users/user123/profile`.
+     * @principle Restricts access to a user's own data tree using path-based ownership.
+     */
+    match /users/{userId}/profile {
+      allow get: if isOwner(userId);
+      allow list: if false; // This path matches a single document, not a collection. Listing is denied.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    // Public Read-Only Collections
+    // ----------------------------
+
+    /**
+     * @description Allows any authenticated user to read job opportunities, but
+     *   prevents any client-side modifications.
+     * @path /jobOpportunities/{jobOpportunityId}
+     * @allow Any signed-in user can (get) a document at `/jobOpportunities/job123`.
+     * @deny An anonymous user cannot (list) the collection.
+     * @deny A signed-in user cannot (create) a new job opportunity.
+     * @principle Provides public read access for signed-in users while securing the collection against unauthorized writes.
+     */
+    match /jobOpportunities/{jobOpportunityId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Allows any authenticated user to read internships, but
+     *   prevents any client-side modifications.
+     * @path /internships/{internshipId}
+     * @allow Any signed-in user can (list) all internships.
+     * @deny A signed-in user cannot (delete) an internship document.
+     * @principle Provides public read access for signed-in users while securing the collection against unauthorized writes.
+     */
+    match /internships/{internshipId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Allows any authenticated user to read alumni profiles, but
+     *   prevents any client-side modifications.
+     * @path /alumni/{alumniId}
+     * @allow Any signed-in user can (get) an alumni profile at `/alumni/alumni123`.
+     * @deny A signed-in user cannot (update) an alumni profile.
+     * @principle Provides public read access for signed-in users while securing the collection against unauthorized writes.
+     */
+    match /alumni/{alumniId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Allows any authenticated user to read the list of skills, but
+     *   prevents any client-side modifications.
+     * @path /skills/{skillId}
+     * @allow Any signed-in user can (list) all skills.
+     * @deny A signed-in user cannot (create) a new skill document.
+     * @principle Provides public read access for signed-in users while securing the collection against unauthorized writes.
+     */
+    match /skills/{skillId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

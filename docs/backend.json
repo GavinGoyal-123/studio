@@ -1,0 +1,331 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile within the Career Compass application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "User's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of skills associated with the user.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "education": {
+          "type": "string",
+          "description": "User's educational background."
+        },
+        "experience": {
+          "type": "string",
+          "description": "User's professional experience."
+        },
+        "resumeUrl": {
+          "type": "string",
+          "description": "URL of the user's resume.",
+          "format": "uri"
+        },
+        "jobPreferences": {
+          "type": "string",
+          "description": "User's job search preferences, such as job types and location."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "skills",
+        "education",
+        "experience"
+      ]
+    },
+    "JobOpportunity": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "JobOpportunity",
+      "type": "object",
+      "description": "Represents a job opportunity listed on the job board.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the job opportunity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the job."
+        },
+        "company": {
+          "type": "string",
+          "description": "Name of the company offering the job."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the job."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the job responsibilities and requirements."
+        },
+        "url": {
+          "type": "string",
+          "description": "URL to the job posting on the original source.",
+          "format": "uri"
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of required skills for the job.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "company",
+        "location",
+        "description",
+        "url"
+      ]
+    },
+    "Internship": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Internship",
+      "type": "object",
+      "description": "Represents an internship opportunity.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the internship."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the internship."
+        },
+        "company": {
+          "type": "string",
+          "description": "Name of the company offering the internship."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the internship."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the internship responsibilities and requirements."
+        },
+        "url": {
+          "type": "string",
+          "description": "URL to the internship posting on the original source.",
+          "format": "uri"
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of skills to be learned during the internship.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "company",
+        "location",
+        "description",
+        "url"
+      ]
+    },
+    "Alumni": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Alumni",
+      "type": "object",
+      "description": "Represents an alumni profile.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the alumni profile."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Alumni's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Alumni's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Alumni's email address.",
+          "format": "email"
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of skills possessed by the alumni.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "occupation": {
+          "type": "string",
+          "description": "Alumni's current job or occupation."
+        },
+        "company": {
+          "type": "string",
+          "description": "Alumni's current company."
+        },
+        "linkedInProfile": {
+          "type": "string",
+          "description": "URL of the alumni's LinkedIn profile.",
+          "format": "uri"
+        },
+        "university": {
+          "type": "string",
+          "description": "University where alumni has studied."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "skills",
+        "occupation",
+        "company"
+      ]
+    },
+    "Skill": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Skill",
+      "type": "object",
+      "description": "Represents a skill listed in the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the skill."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the skill."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the skill."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}/profile",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile data. The path `/users/{userId}/profile` establishes clear ownership, where the `userId` parameter corresponds to the authenticated user's UID. The structure allows simple user-based rules, e.g., `request.auth.uid == userId`.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/jobOpportunities/{jobOpportunityId}",
+        "definition": {
+          "entityName": "JobOpportunity",
+          "schema": {
+            "$ref": "#/backend/entities/JobOpportunity"
+          },
+          "description": "Stores job opportunity data.",
+          "params": [
+            {
+              "name": "jobOpportunityId",
+              "description": "The unique identifier for the job opportunity."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/internships/{internshipId}",
+        "definition": {
+          "entityName": "Internship",
+          "schema": {
+            "$ref": "#/backend/entities/Internship"
+          },
+          "description": "Stores internship data.",
+          "params": [
+            {
+              "name": "internshipId",
+              "description": "The unique identifier for the internship."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/alumni/{alumniId}",
+        "definition": {
+          "entityName": "Alumni",
+          "schema": {
+            "$ref": "#/backend/entities/Alumni"
+          },
+          "description": "Stores alumni data.",
+          "params": [
+            {
+              "name": "alumniId",
+              "description": "The unique identifier for the alumni."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/skills/{skillId}",
+        "definition": {
+          "entityName": "Skill",
+          "schema": {
+            "$ref": "#/backend/entities/Skill"
+          },
+          "description": "Stores skill data.",
+          "params": [
+            {
+              "name": "skillId",
+              "description": "The unique identifier for the skill."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the Career Compass application's features, focusing on skill-job matching, resume analysis, internship finding, and alumni connections. The structure prioritizes authorization independence and clear security rules. User profiles are stored under `/users/{userId}/profile` to establish clear ownership. Job opportunities, internships, alumni, and skills are stored in top-level collections (`/jobOpportunities`, `/internships`, `/alumni`, `/skills`) to allow for efficient querying and listing.  Since a user owns their profile data, we use path-based ownership in `/users/{userId}/profile`, which is secure and efficient. The `JobOpportunity`, `Internship`, `Alumni`, and `Skill` collections all have a flat security posture. This structure supports the QAPs (Rules Are Not Filters) because all items in each collection share the same security requirements. Authorization independence is achieved by relying solely on `request.auth.uid` and path-based ownership for user profiles. The absence of `get()` calls in security rules ensures atomic operations are possible. The design uses structural segregation, placing entities with differing access needs into separate collections, which drastically simplifies security rules.  No denormalization of authorization data is needed since there is no collaborative data."
+  }
+}
