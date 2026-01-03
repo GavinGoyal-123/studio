@@ -9,7 +9,8 @@ import {
   Users,
   UserCircle,
   LucideIcon,
-  BookUser
+  BookUser,
+  Mic
 } from 'lucide-react';
 import {
   SidebarHeader,
@@ -30,6 +31,7 @@ const navItems: NavItem[] = [
   { href: '/dashboard', icon: Briefcase, label: 'Job Board' },
   { href: '/internships', icon: BookUser, label: 'Internships' },
   { href: '/resume-analyzer', icon: FileText, label: 'Resume Analyzer' },
+  { href: '/mock-interview', icon: Mic, label: 'Mock Interview' },
   { href: '/alumni-network', icon: Users, label: 'Alumni Network' },
   { href: '/profile', icon: UserCircle, label: 'Profile' },
 ];
